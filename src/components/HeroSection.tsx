@@ -38,7 +38,9 @@ import { UpiQrSvg } from './UpiQrSvg';
 
 type PhoneTab = 'home' | 'pos' | 'bills' | 'reports' | 'catalog';
 
-export const HeroSection: React.FC = () => {
+export const HeroSection: React.FC<{ onOpenWebApp: () => void }> = ({
+  onOpenWebApp,
+}) => {
   const [phoneTab, setPhoneTab] = useState<PhoneTab>('home');
   const [cart, setCart] = useState<Record<string, number>>(INITIAL_HERO_CART);
   const [gstEnabled, setGstEnabled] = useState<boolean>(true);
@@ -160,32 +162,46 @@ export const HeroSection: React.FC = () => {
 
           {/* CTA Buttons */}
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <a
-              href={APK_DOWNLOAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-bold shadow-lg transition-all hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 sm:text-base"
+            <button
+              type="button"
+              onClick={onOpenWebApp}
+              className="inline-flex items-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-bold shadow-lg transition-all hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 cursor-pointer sm:text-base"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-on)',
               }}
             >
-              <Download className="h-5 w-5" />
-              Download LedgerBill v1.0
-            </a>
+              <LayoutGrid className="h-5 w-5" />
+              Open LedgerBill Web App
+            </button>
 
-            <button
-              type="button"
-              onClick={() => setPhoneTab((t) => (t === 'pos' ? 'home' : 'pos'))}
-              className="inline-flex items-center gap-2 rounded-2xl border px-5 py-3.5 text-sm font-semibold transition-all hover:brightness-95 cursor-pointer sm:text-base"
+            <a
+              href={APK_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-2xl border px-5 py-3.5 text-sm font-semibold transition-all hover:brightness-95 sm:text-base"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
                 color: 'var(--text-primary)',
               }}
             >
+              <Download className="h-4 w-4" />
+              Download APK v1.0
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setPhoneTab((t) => (t === 'pos' ? 'home' : 'pos'))}
+              className="inline-flex items-center gap-2 rounded-2xl border px-4 py-3.5 text-sm font-semibold transition-all hover:brightness-95 cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-page)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-secondary)',
+              }}
+            >
               <Play className="h-4 w-4" />
-              {phoneTab === 'pos' ? 'View Home Dashboard' : 'Explore Interactive Demo'}
+              {phoneTab === 'pos' ? 'Home Preview' : 'Quick Phone Demo'}
             </button>
           </div>
 

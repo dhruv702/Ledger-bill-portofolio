@@ -3,6 +3,7 @@ import {
   Code2,
   Download,
   ExternalLink,
+  LayoutGrid,
   Mail,
   ReceiptText,
   Smartphone,
@@ -10,7 +11,9 @@ import {
 } from 'lucide-react';
 import { APK_DOWNLOAD_URL, GITHUB_REPO_URL } from '../data/constants';
 
-export const FooterCta: React.FC = () => {
+export const FooterCta: React.FC<{ onOpenWebApp: () => void }> = ({
+  onOpenWebApp,
+}) => {
   return (
     <footer className="pb-12 pt-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -53,19 +56,33 @@ export const FooterCta: React.FC = () => {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col xl:flex-row xl:justify-end">
-              <a
-                href={APK_DOWNLOAD_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-bold shadow-lg transition-all hover:-translate-y-0.5 hover:brightness-110"
+              <button
+                type="button"
+                onClick={onOpenWebApp}
+                className="inline-flex items-center justify-center gap-2.5 rounded-2xl px-6 py-3.5 text-sm font-bold shadow-lg transition-all hover:-translate-y-0.5 hover:brightness-110 cursor-pointer"
                 style={{
                   backgroundColor: 'var(--accent)',
                   color: 'var(--accent-on)',
                   boxShadow: '0 14px 30px -10px var(--accent-glow)',
                 }}
               >
-                <Download className="h-5 w-5" />
-                Download APK (v1.0)
+                <LayoutGrid className="h-5 w-5" />
+                Launch Web App
+              </button>
+
+              <a
+                href={APK_DOWNLOAD_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border px-5 py-3.5 text-sm font-semibold transition-all hover:brightness-110"
+                style={{
+                  backgroundColor: 'var(--bg-page)',
+                  borderColor: 'var(--border-strong)',
+                  color: 'var(--text-primary)',
+                }}
+              >
+                <Download className="h-4 w-4" />
+                Download APK
               </a>
 
               <a
@@ -80,7 +97,7 @@ export const FooterCta: React.FC = () => {
                 }}
               >
                 <Code2 className="h-4 w-4" />
-                GitHub &amp; Portfolio
+                GitHub
                 <ExternalLink className="h-3.5 w-3.5 opacity-70" />
               </a>
             </div>

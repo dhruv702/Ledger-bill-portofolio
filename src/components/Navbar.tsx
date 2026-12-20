@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Menu, Moon, ReceiptText, Sun, X } from 'lucide-react';
+import { Download, LayoutGrid, Menu, Moon, ReceiptText, Sun, X } from 'lucide-react';
 import {
   APK_DOWNLOAD_URL,
   NAV_LINKS,
@@ -13,6 +13,7 @@ interface NavbarProps {
   onPaletteChange: (palette: ThemePaletteId) => void;
   mode: ThemeMode;
   onToggleMode: () => void;
+  onOpenWebApp: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -20,6 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onPaletteChange,
   mode,
   onToggleMode,
+  onOpenWebApp,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -135,12 +137,27 @@ export const Navbar: React.FC<NavbarProps> = ({
             {mode === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
+          {/* Open Web App CTA */}
+          <button
+            type="button"
+            onClick={onOpenWebApp}
+            className="hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition-all hover:brightness-95 sm:inline-flex sm:text-sm cursor-pointer"
+            style={{
+              backgroundColor: 'var(--bg-surface)',
+              borderColor: 'var(--border-strong)',
+              color: 'var(--text-primary)',
+            }}
+          >
+            <LayoutGrid className="h-4 w-4" />
+            <span>Open Web App</span>
+          </button>
+
           {/* Primary Download CTA */}
           <a
             href={APK_DOWNLOAD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold shadow-sm transition-all hover:brightness-110 active:scale-[0.98] sm:inline-flex sm:text-sm"
+            className="hidden items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold shadow-sm transition-all hover:brightness-110 active:scale-[0.98] md:inline-flex sm:text-sm"
             style={{
               backgroundColor: 'var(--accent)',
               color: 'var(--accent-on)',
@@ -148,7 +165,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }}
           >
             <Download className="h-4 w-4" />
-            <span>Download APK / Get App</span>
+            <span>Download APK</span>
           </a>
 
           {/* Mobile Menu Toggle */}
@@ -224,19 +241,37 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          <a
-            href={APK_DOWNLOAD_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-on)',
-            }}
-          >
-            <Download className="h-4 w-4" />
-            Download LedgerBill v1.0 APK
-          </a>
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenWebApp();
+              }}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold cursor-pointer"
+              style={{
+                backgroundColor: 'var(--bg-page)',
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <LayoutGrid className="h-4 w-4" />
+              Open LedgerBill Web App (Free DBMS)
+            </button>
+            <a
+              href={APK_DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--accent-on)',
+              }}
+            >
+              <Download className="h-4 w-4" />
+              Download LedgerBill v1.0 APK
+            </a>
+          </div>
         </div>
       )}
     </header>
